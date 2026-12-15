@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connecting TikTok — MausSocial Publisher</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 560px; margin: 72px auto; padding: 0 20px; color: #111827; }
+    .box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; background: #fff; }
+    .err { color: #b91c1c; background: #fef2f2; padding: 12px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Completing TikTok Authorization…</h2>
+    <p id="status">Exchanging authorization code with local companion service…</p>
+    <p><a href="./app.html">Return to Dashboard</a></p>
+  </div>
+  <script>
+    (async () => {
+      const el = document.getElementById('status');
+      const q = new URLSearchParams(location.search);
+      if (q.get('error')) {
+        el.className = 'err';
+        el.textContent = 'TikTok returned an error: ' + (q.get('error_description') || q.get('error'));
+        return;
+      }
+      const code = q.get('code');
+      const state = q.get('state') || '';
+      if (!code) {
+        el.className = 'err';
+        el.textContent = 'Missing authorization code in callback URL.';
+        return;
+      }
+      try {
+        const res = await fetch('http://127.0.0.1:8765/api/auth/exchange', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, state }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Exchange failed');
+        el.textContent = 'Connected! Redirecting to dashboard…';
+        location.replace('./app.html');
+      } catch (err) {
+        el.className = 'err';
+        el.textContent = 'Failed: ' + err.message + ' (Make sure web_demo.py is running on 127.0.0.1:8765.)';
+      }
+    })();
+  </script>
+</body>
+</html>
