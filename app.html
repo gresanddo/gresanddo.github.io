@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MausSocial Creator Studio — TikTok Integration</title>
+  <title>Gresanddo — TikTok Creator Dashboard</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.5; }
@@ -42,7 +42,7 @@
 </head>
 <body>
   <header>
-    <div><strong>MausSocial Publisher</strong> <span id="modeBadge" class="badge">Checking…</span></div>
+    <div><strong>Gresanddo</strong> <span id="modeBadge" class="badge">Checking…</span></div>
     <div>
       <a href="./index.html">Home</a>
       <a href="./terms.html">Terms</a>
@@ -209,6 +209,7 @@
       document.getElementById('likes').textContent = (u.likes_count ?? 0).toLocaleString();
       document.getElementById('videoCount').textContent = (u.video_count ?? 0).toLocaleString();
 
+      // Creator info for Content Posting API UX compliance
       const ci = (d.creator_info && d.creator_info.data) || {};
       maxDurSec = ci.max_video_post_duration_sec || 600;
       document.getElementById('creatorNote').textContent =
@@ -238,6 +239,7 @@
       setInteract('allowDuet', ci.duet_disabled);
       setInteract('allowStitch', ci.stitch_disabled);
 
+      // Recent videos
       const vids = (d.videos && d.videos.data && d.videos.data.videos) || [];
       document.getElementById('videosCountBadge').textContent = `${vids.length} loaded`;
       const grid = document.getElementById('videosGrid');
